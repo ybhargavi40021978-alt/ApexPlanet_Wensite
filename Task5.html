@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Portfolio Website - Task 5</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+/* ================= GLOBAL STYLES ================== */
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+    font-family:'Poppins',sans-serif;
+    background:#0d1224;
+    color:#fff;
+    overflow-x:hidden;
+}
+::-webkit-scrollbar{width:0;} /* REMOVE SCROLLBAR */
+
+/* ================= 3D ANIMATIONS ================== */
+.section{
+    width:90%;
+    margin:auto;
+    padding:60px 0;
+    transform-style:preserve-3d;
+}
+.card3d{
+    background:rgba(255,255,255,0.06);
+    padding:25px;
+    border-radius:15px;
+    border:1px solid rgba(255,255,255,0.2);
+    backdrop-filter:blur(10px);
+    transform-style:preserve-3d;
+    transition:.4s;
+    box-shadow:0 25px 50px rgba(0,0,0,0.6);
+}
+.card3d:hover{
+    transform:rotateY(10deg) rotateX(10deg) translateY(-10px);
+}
+
+/* ================= NAVBAR ================== */
+nav{
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    padding:20px 40px;
+    position:fixed;
+    top:0;
+    backdrop-filter:blur(10px);
+    z-index:100;
+}
+nav a{
+    color:#4EA8FF;
+    text-decoration:none;
+    margin-left:20px;
+    font-weight:600;
+}
+
+/* ================= HERO SECTION ================== */
+.hero{
+    text-align:center;
+    padding-top:140px;
+}
+.hero img{
+    width:160px;
+    height:160px;
+    border-radius:50%;
+    border:3px solid #4EA8FF;
+    box-shadow:0 0 20px #4EA8FF;
+    animation:floating 4s infinite ease-in-out;
+}
+@keyframes floating{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-15px);}
+}
+.hero h1{
+    margin-top:20px;
+    font-size:45px;
+    color:#4EA8FF;
+}
+.hero p{
+    opacity:.8;
+}
+
+/* ================= PROJECTS ================== */
+.projects{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+.project-img{
+    width:100%;
+    border-radius:10px;
+    height:150px;
+    object-fit:cover;
+}
+
+/* ================= FORM ================== */
+form input, form textarea{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border-radius:8px;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.3);
+    color:white;
+}
+form input:focus, form textarea:focus{
+    border-color:#4EA8FF;
+    box-shadow:0 0 12px #4EA8FF;
+}
+button{
+    margin-top:12px;
+    padding:12px 20px;
+    background:#4EA8FF;
+    border:none;
+    border-radius:8px;
+    font-weight:bold;
+    cursor:pointer;
+}
+button:hover{
+    background:#82C3FF;
+}
+
+.error{
+    color:#ff4b4b;
+    font-size:13px;
+    display:none;
+}
+.success{
+    color:#6CFF8D;
+    margin-top:10px;
+}
+
+/* ================= RESPONSIVE ================== */
+@media(max-width:768px){
+    .hero h1{font-size:32px;}
+}
+
+/* ---- MAIN PAGE CONNECTION BUTTON STYLES (only added styles for the new button, rest unchanged) ---- */
+.main-page-connect-btn {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+    margin-top: 25px;
+    padding: 14px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 15px #ff6b6baa;
+    border: 1px solid rgba(255,255,255,0.2);
+    width: 100%;
+    cursor: pointer;
+    display: inline-block;
+    text-align: center;
+}
+
+.main-page-connect-btn:hover {
+    transform: scale(1.02);
+    background: linear-gradient(135deg, #ff7e5e 0%, #ff6b6b 100%);
+    box-shadow: 0 0 25px #ff6b6b;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================== -->
+<nav>
+    <h2 style="color:white;">My Portfolio</h2>
+    <div>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<!-- ================= HERO ================== -->
+<section class="hero">
+    <img src="https://i.ibb.co/4fQFG4T/profile.jpg" alt="Profile">
+    <h1>Hi, I'm Your Name</h1>
+    <p>Web Developer | JavaScript | Frontend</p>
+</section>
+
+<!-- ================= ABOUT ================== -->
+<section class="section" id="about">
+    <div class="card3d">
+        <h2>About Me</h2>
+        <p style="margin-top:10px;opacity:.8;">
+            I am a passionate web developer skilled in HTML, CSS, JavaScript, and building real-time interactive websites.
+            I create modern responsive layouts, 3D UI, and dynamic applications with API integration.
+        </p>
+        
+        <!-- 🔗 MAIN PAGE CONNECTION BUTTON - ONLY BUTTON ADDED, REDIRECTS TO MAIN PAGE -->
+        <button class="main-page-connect-btn" onclick="redirectToMainPage()">🏠 Go to Main Page →</button>
+    </div>
+</section>
+
+<!-- ================= PROJECTS ================== -->
+<section class="section" id="projects">
+    <h2 style="text-align:center;color:#4EA8FF;margin-bottom:20px;">My Projects</h2>
+
+    <div class="projects">
+
+        <div class="card3d">
+            <img class="project-img" src="https://i.ibb.co/g6yv6yc/p1.jpg">
+            <h3>3D Portfolio</h3>
+            <p>A fully animated 3D website.</p>
+        </div>
+
+        <div class="card3d">
+            <img class="project-img" src="https://i.ibb.co/0G9DkT7/p2.jpg">
+            <h3>To-Do App</h3>
+            <p>Local storage + CRUD operations.</p>
+        </div>
+
+        <div class="card3d">
+            <img class="project-img" src="https://i.ibb.co/D5Mgq3s/p3.jpg">
+            <h3>API Project</h3>
+            <p>Real-time API data with dynamic UI.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= CONTACT ================== -->
+<section class="section" id="contact">
+    <div class="card3d">
+        <h2>Contact Me</h2>
+        <form id="contactForm">
+            <input type="text" id="name" placeholder="Enter Name">
+            <div class="error" id="nameErr">Name must be at least 3 characters</div>
+
+            <input type="email" id="email" placeholder="Enter Email">
+            <div class="error" id="emailErr">Enter valid email</div>
+
+            <textarea id="message" placeholder="Type your message..."></textarea>
+            <div class="error" id="msgErr">Message must be at least 10 characters</div>
+
+            <button type="submit">Send Message</button>
+            <div class="success" id="successMsg"></div>
+        </form>
+    </div>
+</section>
+
+<script>
+/* ============ REAL-TIME VALIDATION ============ */
+const nameField=document.getElementById("name");
+const emailField=document.getElementById("email");
+const msgField=document.getElementById("message");
+
+const nameErr=document.getElementById("nameErr");
+const emailErr=document.getElementById("emailErr");
+const msgErr=document.getElementById("msgErr");
+const successMsg=document.getElementById("successMsg");
+
+if(nameField && nameErr) {
+    nameField.addEventListener("input",()=>{
+        nameField.value.trim().length < 3 ? nameErr.style.display="block" : nameErr.style.display="none";
+    });
+}
+
+if(emailField && emailErr) {
+    emailField.addEventListener("input",()=>{
+        const pattern=/^[^ ]+@[^ ]+\.[a-z]{2,}$/;
+        !emailField.value.match(pattern) ? emailErr.style.display="block" : emailErr.style.display="none";
+    });
+}
+
+if(msgField && msgErr) {
+    msgField.addEventListener("input",()=>{
+        msgField.value.trim().length < 10 ? msgErr.style.display="block" : msgErr.style.display="none";
+    });
+}
+
+/* Submit Handler */
+const contactForm = document.getElementById("contactForm");
+if(contactForm) {
+    contactForm.addEventListener("submit",(e)=>{
+        e.preventDefault();
+
+        if(nameErr.style.display==="block" || emailErr.style.display==="block" || msgErr.style.display==="block"){
+            successMsg.innerText="Fix errors before submitting!";
+            successMsg.style.color="#ff4b4b";
+            return;
+        }
+
+        successMsg.innerText="Message sent successfully!";
+        successMsg.style.color="#6CFF8D";
+
+        setTimeout(()=>successMsg.innerText="",3000);
+    });
+}
+
+/* ===================== MAIN PAGE REDIRECT FUNCTION ======================= */
+// Only this function is added to connect Task 5 with Main Page
+// Redirects to Main.html file located at D:\Internship\WebSite Project\Main.html
+function redirectToMainPage() {
+    try {
+        // Using relative path from current file location
+        // The file path is: D:\Internship\WebSite Project\Main.html
+        // Since both files are in the same directory, we can use relative path
+        window.location.href = "Main.html";
+    } catch (error) {
+        console.error("Navigation error:", error);
+        alert("Unable to navigate to Main Page. Please ensure Main.html exists in the same directory.");
+    }
+}
+
+// Ensure all elements are properly initialized
+window.addEventListener("DOMContentLoaded", () => {
+    console.log("Task 5 loaded successfully!");
+    console.log("Task 5 connected to Main Page - Click 'Go to Main Page' button to redirect");
+});
+</script>
+
+</body>
+</html>

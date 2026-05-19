@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced 3D Portfolio + Validation - Task 4</title>
+
+<style>
+/* ================= GLOBAL STYLES ================= */
+body {
+  margin: 0;
+  font-family: Poppins, sans-serif;
+  background: linear-gradient(145deg, #050A1A, #0A1330);
+  color: white;
+  overflow-x: hidden;
+}
+
+/* 3D animation on scroll */
+section {
+  transform: perspective(1000px) rotateX(0deg);
+  transition: transform .6s ease, opacity .6s ease;
+  opacity: 0;
+}
+section.visible {
+  transform: perspective(1000px) rotateX(6deg);
+  opacity: 1;
+}
+
+.card {
+  width: 90%;
+  margin: 25px auto;
+  padding: 25px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(78,168,255,0.3);
+  border-radius: 15px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.7);
+  backdrop-filter: blur(12px);
+  transition: .4s;
+}
+.card:hover {
+  transform: translateY(-10px) rotateY(6deg) rotateX(6deg);
+}
+
+/* Navbar */
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  padding: 15px;
+  background: rgba(255,255,255,0.05);
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+nav a {
+  text-decoration: none;
+  color: #4EA8FF;
+  font-weight: bold;
+}
+nav a:hover {
+  color: white;
+  text-shadow: 0 0 10px #4EA8FF;
+}
+
+/* Inputs */
+input, textarea, button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 8px;
+  color: white;
+  font-size: 15px;
+}
+input.valid, textarea.valid {
+  border-color: #6CFF8D;
+  box-shadow: 0 0 8px #6CFF8D;
+}
+input.invalid, textarea.invalid {
+  border-color: #FF4B4B;
+  box-shadow: 0 0 8px #FF4B4B;
+}
+
+.error {
+  color: #FF4B4B;
+  font-size: 13px;
+  display: none;
+}
+
+/* Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+.box {
+  background: rgba(255,255,255,0.1);
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.2);
+  text-align: center;
+  transition: .3s;
+}
+.box:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 0 20px rgba(78,168,255,0.5);
+}
+
+/* To-do list */
+.task {
+  background: rgba(255,255,255,0.15);
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+}
+.deleteBtn {
+  background: #FF4B4B;
+  padding: 5px 10px;
+  border: none;
+  border-radius: 5px;
+}
+
+/* Products */
+.product {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 15px;
+  border-radius: 8px;
+}
+
+/* Responsive */
+@media(max-width:700px){
+  nav{flex-direction:column;text-align:center;}
+}
+
+/* ---- TASK 5 CONNECTION BUTTON STYLES (only added styles for the new button, rest unchanged) ---- */
+.task5-connect-btn {
+  background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
+  margin-top: 20px;
+  padding: 14px 20px;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 15px #9b59b6aa;
+  border: 1px solid rgba(255,255,255,0.2);
+  width: 100%;
+  cursor: pointer;
+}
+
+.task5-connect-btn:hover {
+  transform: scale(1.02);
+  background: linear-gradient(135deg, #a569bd 0%, #9b59b6 100%);
+  box-shadow: 0 0 25px #9b59b6;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="#about">About</a>
+  <a href="#projects">Projects</a>
+  <a href="#todo">To-Do</a>
+  <a href="#products">Products</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+
+<!-- ===================== ABOUT SECTION ======================= -->
+<section class="card" id="about">
+  <h1>About Me</h1>
+  <p style="text-align:center;font-size:17px;">
+    I am learning advanced JavaScript, creating 3D UI, real-time validation, API fetching, To-Do apps, and responsive websites.
+  </p>
+  
+  <!-- 🔗 TASK 5 CONNECTION BUTTON - ONLY BUTTON ADDED, REDIRECTS TO TASK5.HTML -->
+  <button class="task5-connect-btn" onclick="redirectToTask5()">🚀 Go to Task 5 →</button>
+</section>
+
+
+<!-- ===================== PROJECTS ======================= -->
+<section class="card" id="projects">
+  <h2>My Projects</h2>
+  <div class="grid">
+    <div class="box">3D Portfolio</div>
+    <div class="box">LocalStorage To-Do</div>
+    <div class="box">Real-Time Forms</div>
+    <div class="box">API Product Filters</div>
+  </div>
+</section>
+
+
+<!-- ===================== TODO LIST WITH LOCALSTORAGE ======================= -->
+<section class="card" id="todo">
+  <h2>To-Do List (Saved Automatically)</h2>
+
+  <input id="todoInput" type="text" placeholder="Add a task...">
+  <button onclick="addTask()">Add Task</button>
+
+  <div id="taskList"></div>
+</section>
+
+
+<!-- ===================== PRODUCT LISTING API ======================= -->
+<section class="card" id="products">
+  <h2>Product Listing (API)</h2>
+  <button onclick="loadProducts()">Load Products</button>
+  <div class="grid" id="productBox"></div>
+</section>
+
+
+<!-- ===================== CONTACT FORM ======================= -->
+<section class="card" id="contact">
+  <h2>Contact Form</h2>
+
+  <input type="text" id="name" placeholder="Full Name">
+  <div class="error" id="nameErr">Name must be at least 3 characters</div>
+
+  <input type="email" id="email" placeholder="Email Address">
+  <div class="error" id="emailErr">Enter a valid email</div>
+
+  <textarea id="msg" placeholder="Your message..."></textarea>
+  <div class="error" id="msgErr">Message must be at least 10 characters</div>
+
+  <button onclick="submitForm()">Submit</button>
+</section>
+
+
+
+<script>
+/* ===================== REVEAL ON SCROLL ======================= */
+const sections = document.querySelectorAll("section");
+window.addEventListener("scroll", () => {
+  sections.forEach(sec => {
+    const position = sec.getBoundingClientRect().top;
+    if (position < window.innerHeight - 150) {
+      sec.classList.add("visible");
+    }
+  });
+});
+
+
+/* ===================== REAL-TIME VALIDATION ======================= */
+const nameField = document.getElementById("name");
+const emailField = document.getElementById("email");
+const msgField = document.getElementById("msg");
+const nameErr = document.getElementById("nameErr");
+const emailErr = document.getElementById("emailErr");
+const msgErr = document.getElementById("msgErr");
+
+if(nameField && nameErr) {
+  nameField.addEventListener("input", () => {
+    if (nameField.value.trim().length >= 3) {
+      nameField.classList.add("valid");
+      nameField.classList.remove("invalid");
+      nameErr.style.display = "none";
+    } else {
+      nameField.classList.add("invalid");
+      nameField.classList.remove("valid");
+      nameErr.style.display = "block";
+    }
+  });
+}
+
+if(emailField && emailErr) {
+  emailField.addEventListener("input", () => {
+    const pattern = /^[^ ]+@[^ ]+\.[a-z]{2,4}$/;
+    if (emailField.value.match(pattern)) {
+      emailField.classList.add("valid");
+      emailField.classList.remove("invalid");
+      emailErr.style.display = "none";
+    } else {
+      emailField.classList.add("invalid");
+      emailField.classList.remove("valid");
+      emailErr.style.display = "block";
+    }
+  });
+}
+
+if(msgField && msgErr) {
+  msgField.addEventListener("input", () => {
+    if (msgField.value.trim().length >= 10) {
+      msgField.classList.add("valid");
+      msgField.classList.remove("invalid");
+      msgErr.style.display = "none";
+    } else {
+      msgField.classList.add("invalid");
+      msgField.classList.remove("valid");
+      msgErr.style.display = "block";
+    }
+  });
+}
+
+function submitForm() {
+  alert("Form Submitted Successfully!");
+}
+
+
+/* ===================== TODO LIST LOCAL STORAGE ======================= */
+let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+displayTasks();
+
+function addTask(){
+  let input = document.getElementById("todoInput");
+  if(input.value.trim()==="") return;
+
+  tasks.push(input.value);
+  localStorage.setItem("tasks", JSON.stringify(tasks));
+
+  input.value="";
+  displayTasks();
+}
+
+function deleteTask(index){
+  tasks.splice(index,1);
+  localStorage.setItem("tasks", JSON.stringify(tasks));
+  displayTasks();
+}
+
+function displayTasks(){
+  let container = document.getElementById("taskList");
+  if(!container) return;
+  container.innerHTML = "";
+  tasks.forEach((task, i)=>{
+    container.innerHTML += `
+      <div class="task">
+        ${task}
+        <button class="deleteBtn" onclick="deleteTask(${i})">Delete</button>
+      </div>
+    `;
+  });
+}
+
+
+/* ===================== API PRODUCTS ======================= */
+function loadProducts(){
+  fetch("https://fakestoreapi.com/products?limit=6")
+  .then(res => res.json())
+  .then(data => {
+    let box = document.getElementById("productBox");
+    if(!box) return;
+    box.innerHTML = "";
+    data.forEach(p=>{
+      box.innerHTML += `
+        <div class="product">
+          <h3>${p.title.substring(0, 30)}</h3>
+          <p>₹ ${p.price}</p>
+        </div>
+      `;
+    });
+  })
+  .catch(err => {
+    console.error("API Error:", err);
+    let box = document.getElementById("productBox");
+    if(box) box.innerHTML = "<p>Failed to load products. Please try again.</p>";
+  });
+}
+
+/* ===================== TASK 5 REDIRECT FUNCTION ======================= */
+// Only this function is added to connect Task 4 with Task 5
+// Redirects to Task5.html file located at D:\Internship\WebSite Project\Task5.html
+function redirectToTask5() {
+  try {
+    // Using relative path from current file location
+    // The file path is: D:\Internship\WebSite Project\Task5.html
+    // Since both files are in the same directory, we can use relative path
+    window.location.href = "Task5.html";
+  } catch (error) {
+    console.error("Navigation error:", error);
+    alert("Unable to navigate to Task 5. Please ensure Task5.html exists in the same directory.");
+  }
+}
+
+// Call scroll function on load to show visible sections
+window.addEventListener("DOMContentLoaded", () => {
+  // Trigger scroll event to show visible sections
+  window.dispatchEvent(new Event("scroll"));
+  console.log("Task 4 loaded successfully!");
+  console.log("Task 4 connected to Task 5 - Click 'Go to Task 5' button to redirect");
+});
+</script>
+
+</body>
+</html>

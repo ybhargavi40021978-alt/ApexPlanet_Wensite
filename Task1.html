@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My 3D Professional Webpage</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(135deg, #0d0d0d, #1a1a40);
+            color: #fff;
+            overflow: hidden; /* Remove scrollbars */
+        }
+
+        header {
+            text-align: center;
+            padding: 50px;
+            background: rgba(255,255,255,0.05);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            transform: perspective(900px) translateZ(20px);
+        }
+
+        header h1 {
+            font-size: 45px;
+            text-shadow: 0 0 20px #00eaff;
+        }
+
+        .card {
+            width: 80%;
+            margin: 40px auto;
+            padding: 30px;
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(6px);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,255,255,0.3);
+            transform: perspective(1200px) rotateY(4deg);
+            transition: 0.6s;
+        }
+
+        .card:hover {
+            transform: perspective(1200px) rotateY(0deg) scale(1.02);
+        }
+
+        .card h2 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            color: #00eaff;
+        }
+
+        .card p {
+            font-size: 17px;
+            line-height: 1.7;
+        }
+
+        img {
+            width: 320px;
+            display: block;
+            margin: 25px auto;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,255,255,0.4);
+            transform: perspective(1000px) rotateY(8deg);
+            transition: 0.5s;
+        }
+
+        img:hover {
+            transform: perspective(1000px) rotateY(0deg) scale(1.05);
+        }
+
+        .link-box {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .link-box a {
+            font-size: 20px;
+            font-weight: bold;
+            text-decoration: none;
+            color: #00eaff;
+            padding: 10px 20px;
+            border: 2px solid #00eaff;
+            border-radius: 10px;
+            transition: 0.4s;
+        }
+
+        .link-box a:hover {
+            background: #00eaff;
+            color: #000;
+            box-shadow: 0 0 20px #00eaff;
+        }
+
+        /* Hire Me Button */
+        .hire-btn {
+            display: block;
+            width: 200px;
+            margin: 30px auto;
+            text-align: center;
+            padding: 12px 20px;
+            background: #00eaff;
+            color: #000;
+            font-weight: bold;
+            border-radius: 10px;
+            text-decoration: none;
+            box-shadow: 0 0 20px #00eaff;
+            transition: 0.4s;
+        }
+
+        .hire-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 30px #00eaff;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>My 3D Professional Webpage</h1>
+    </header>
+
+    <div class="card">
+        <h2>About This Page</h2>
+        <p>
+            This webpage is a 3D professional version created for Task 1.  
+            It includes headings, paragraphs, an image, and a centered link.
+        </p>
+
+        <img src="google.jpg" alt="My Image">
+
+        <div class="link-box">
+            <a href="https://google.com" target="_blank">Visit Google</a>
+        </div>
+
+        <!-- Corrected Hire Me Button Redirect -->
+        <a class="hire-btn" href="file:///D:/Internship/WebSite%20Project/Task2.html">
+            Hire Me
+        </a>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Development Internship - All Tasks | ApexPlanet</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif;
+            background: linear-gradient(135deg, #0a0c1a 0%, #0f1225 100%);
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        /* Header Section */
+        .hero {
+            background: linear-gradient(135deg, #0f1225, #1a1f3a);
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 3px solid #00d4ff;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #fff, #00d4ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            color: #a0b0d0;
+            font-size: 1rem;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(0, 212, 255, 0.2);
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            margin-top: 15px;
+            border: 1px solid #00d4ff;
+        }
+
+        /* Stats Cards */
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            padding: 30px 20px;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px 30px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #00d4ff;
+        }
+
+        /* Task Grid */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            text-align: center;
+            border-left: 4px solid #00d4ff;
+            padding-left: 20px;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .task-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .task-card {
+            background: rgba(18, 22, 45, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 25px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .task-card:hover {
+            transform: translateY(-8px);
+            border-color: #00d4ff;
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.2);
+        }
+
+        .task-number {
+            font-size: 0.8rem;
+            color: #00d4ff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .task-card h3 {
+            font-size: 1.5rem;
+            margin: 10px 0;
+            color: #fff;
+        }
+
+        .task-duration {
+            background: rgba(0, 212, 255, 0.15);
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            margin: 10px 0;
+        }
+
+        .task-features {
+            list-style: none;
+            margin: 15px 0;
+        }
+
+        .task-features li {
+            padding: 5px 0;
+            color: #b0c0e0;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .task-features li::before {
+            content: "✓";
+            color: #00d4ff;
+            font-weight: bold;
+        }
+
+        .task-btn {
+            background: linear-gradient(135deg, #00d4ff, #0099cc);
+            border: none;
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+            margin-top: 15px;
+            font-size: 1rem;
+        }
+
+        .task-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 20px #00d4ff;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.4);
+            margin-top: 40px;
+            border-top: 1px solid #1e2a4a;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 1.8rem; }
+            .task-grid { grid-template-columns: 1fr; }
+            .stat-card { padding: 10px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hero">
+        <h1>🚀 Web Development Internship</h1>
+        <p>45 Days Journey | HTML, CSS, JavaScript | ApexPlanet Software Pvt. Ltd.</p>
+        <div class="hero-badge">✨ Complete Tasks Portfolio ✨</div>
+    </div>
+
+    <div class="stats">
+        <div class="stat-card">
+            <div class="stat-number">5</div>
+            <div>Complete Tasks</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">45</div>
+            <div>Days Program</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">100%</div>
+            <div>Project Completion</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2 class="section-title">📋 All Tasks Overview</h2>
+        <div class="task-grid">
+            
+            <!-- Task 1 Card -->
+            <div class="task-card" onclick="openTask('Task1.html')">
+                <div class="task-number">TASK 01</div>
+                <h3>📘 Basics of Web Development</h3>
+                <div class="task-duration">⏱️ 9 Days</div>
+                <ul class="task-features">
+                    <li>HTML Structure (Headings, Paragraphs, Images, Links)</li>
+                    <li>CSS Styling (Colors, Fonts, Spacing)</li>
+                    <li>JavaScript Alert Button (Interactivity)</li>
+                </ul>
+                <button class="task-btn">🔗 Open Task 1 →</button>
+            </div>
+
+            <!-- Task 2 Card -->
+            <div class="task-card" onclick="openTask('Task2.html')">
+                <div class="task-number">TASK 02</div>
+                <h3>📝 Forms, Validation & To-Do</h3>
+                <div class="task-duration">⏱️ 9 Days</div>
+                <ul class="task-features">
+                    <li>Contact Form with CSS Styling</li>
+                    <li>JavaScript Form Validation (Email, Required)</li>
+                    <li>Responsive Layout (Flexbox + Grid + Media Queries)</li>
+                    <li>Dynamic To-Do List (Add/Remove Tasks)</li>
+                </ul>
+                <button class="task-btn">🔗 Open Task 2 →</button>
+            </div>
+
+            <!-- Task 3 Card -->
+            <div class="task-card" onclick="openTask('Task3.html')">
+                <div class="task-number">TASK 03</div>
+                <h3>🎨 Advanced Styling & JS</h3>
+                <div class="task-duration">⏱️ 9 Days</div>
+                <ul class="task-features">
+                    <li>Responsive Design (Mobile, Tablet, Desktop)</li>
+                    <li>Interactive Quiz (Multiple Questions)</li>
+                    <li>Image Carousel (Previous/Next Navigation)</li>
+                    <li>Real-time API Data (Joke API / Weather API)</li>
+                </ul>
+                <button class="task-btn">🔗 Open Task 3 →</button>
+            </div>
+
+            <!-- Task 4 Card -->
+            <div class="task-card" onclick="openTask('Task4.html')">
+                <div class="task-number">TASK 04</div>
+                <h3>💼 Full Project Implementation</h3>
+                <div class="task-duration">⏱️ 9 Days</div>
+                <ul class="task-features">
+                    <li>Personal Portfolio Website (About, Projects, Contact)</li>
+                    <li>To-Do App with LocalStorage (Data Persistence)</li>
+                    <li>Product Listing Page (Filtering & Sorting Options)</li>
+                </ul>
+                <button class="task-btn">🔗 Open Task 4 →</button>
+            </div>
+
+            <!-- Task 5 Card -->
+            <div class="task-card" onclick="openTask('Task5.html')">
+                <div class="task-number">TASK 05</div>
+                <h3>🌟 Final Capstone Project</h3>
+                <div class="task-duration">⏱️ 9 Days</div>
+                <ul class="task-features">
+                    <li>Complete Web Application (3D Portfolio)</li>
+                    <li>Performance Optimization (Lazy Loading, Minification)</li>
+                    <li>Cross-Browser & Mobile Responsive Testing</li>
+                    <li>Floating Animations & 3D Effects</li>
+                </ul>
+                <button class="task-btn">🔗 Open Task 5 →</button>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2025-2026 ApexPlanet Software Pvt. Ltd. | Web Development Internship</p>
+        <p style="font-size: 12px; margin-top: 10px;">📧 info@apexplanet.in | 📞 +91 9905879870</p>
+    </footer>
+
+    <script>
+        // Function to open task in same tab (since all files are in same folder)
+        function openTask(taskFile) {
+            window.location.href = taskFile;
+        }
+
+        // Keyboard navigation (optional)
+        document.addEventListener('keydown', function(e) {
+            if (e.key === '1') openTask('Task1.html');
+            if (e.key === '2') openTask('Task2.html');
+            if (e.key === '3') openTask('Task3.html');
+            if (e.key === '4') openTask('Task4.html');
+            if (e.key === '5') openTask('Task5.html');
+        });
+
+        // Console log for confirmation
+        console.log("Main Page Loaded - All Tasks Ready!");
+        console.log("Folder Structure: D:\\Internship\\WebSite Project\\");
+        console.log("Available Tasks: Task1.html, Task2.html, Task3.html, Task4.html, Task5.html");
+    </script>
+</body>
+</html>

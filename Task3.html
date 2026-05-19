@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Advanced 3D Webpage - Task 3</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0d1117;
+            color: #fff;
+        }
+
+        header {
+            padding: 30px;
+            text-align: center;
+            background: linear-gradient(45deg, #1f6feb, #8b949e);
+            box-shadow: 0 0 20px #1f6feb;
+        }
+        h1 { margin: 0; font-size: 2.5rem; }
+
+        /* 3D Card */
+        .task-container {
+            margin: 40px auto;
+            width: 90%;
+            max-width: 900px;
+            padding: 20px;
+            background: #161b22;
+            border-radius: 15px;
+            box-shadow: 0px 0px 30px #1f6feb;
+            transform-style: preserve-3d;
+            transform: perspective(900px) rotateX(2deg);
+        }
+
+        .task-container h2 {
+            text-align: center;
+            color: #58a6ff;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .task-container { width: 95%; }
+        }
+
+        /* Form */
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        input, button {
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            font-size: 1rem;
+        }
+        input {
+            background: #0d1117;
+            border: 1px solid #30363d;
+            color: #fff;
+        }
+        button {
+            background: #238636;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #2ea043;
+        }
+
+        .error {
+            color: #ff7b72;
+            font-size: 0.9rem;
+        }
+
+        /* Carousel */
+        .carousel {
+            margin-top: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+        .carousel img {
+            width: 300px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 0 20px #1f6feb;
+        }
+
+        /* API Section */
+        .api-box {
+            margin-top: 40px;
+            padding: 20px;
+            background: #21262d;
+            border-radius: 15px;
+        }
+
+        /* ---- TASK 4 CONNECTION BUTTON STYLES (only added styles for the new button, rest unchanged) ---- */
+        .task4-connect-btn {
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            margin-top: 25px;
+            padding: 14px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px #f39c12aa;
+            border: 1px solid rgba(255,255,255,0.2);
+            width: 100%;
+        }
+        
+        .task4-connect-btn:hover {
+            transform: scale(1.02);
+            background: linear-gradient(135deg, #f5a623 0%, #f39c12 100%);
+            box-shadow: 0 0 25px #f39c12;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Advanced 3D Interactive Webpage - Task 3</h1>
+</header>
+
+<div class="task-container">
+    <h2>About This Task</h2>
+    <p>This webpage is built using advanced CSS and JavaScript concepts. It includes a 3D layout, responsive design, real-time form validation, an interactive image carousel, and real API data fetching.</p>
+    
+    <!-- 🔗 TASK 4 CONNECTION BUTTON - ONLY BUTTON ADDED, REDIRECTS TO TASK4.HTML -->
+    <button class="task4-connect-btn" onclick="redirectToTask4()">🚀 Go to Task 4 →</button>
+</div>
+
+<div class="task-container">
+    <h2>Real-Time Validated Form</h2>
+    <form id="myForm">
+        <div>
+            <input type="text" id="name" placeholder="Enter Name" />
+            <p id="nameError" class="error"></p>
+        </div>
+
+        <div>
+            <input type="email" id="email" placeholder="Enter Email" />
+            <p id="emailError" class="error"></p>
+        </div>
+
+        <button type="submit">Submit</button>
+    </form>
+</div>
+
+<div class="task-container">
+    <h2>Image Carousel</h2>
+    <div class="carousel">
+        <button onclick="prevImage()">⬅️</button>
+        <img id="carouselImg" src="https://picsum.photos/500/300?random=1" />
+        <button onclick="nextImage()">➡️</button>
+    </div>
+</div>
+
+<div class="task-container api-box">
+    <h2>Fetch Real-Time Joke API</h2>
+    <button onclick="getJoke()">Get a Joke</button>
+    <p id="jokeText"></p>
+</div>
+
+<script>
+// REAL-TIME VALIDATION
+const nameInput = document.getElementById("name");
+const emailInput = document.getElementById("email");
+
+nameInput.addEventListener("input", () => {
+    document.getElementById("nameError").innerText =
+        nameInput.value.length < 3 ? "Name must be 3+ characters" : "";
+});
+
+emailInput.addEventListener("input", () => {
+    const valid = /^[^@]+@[^@]+\.[a-zA-Z]{2,}$/;
+    document.getElementById("emailError").innerText =
+        !valid.test(emailInput.value) ? "Enter a valid email" : "";
+});
+
+// FORM PREVENT EMPTY SUBMIT
+myForm.addEventListener("submit", (e) => {
+    if (!nameInput.value || !emailInput.value) {
+        alert("Please fill all fields correctly!");
+        e.preventDefault();
+    }
+});
+
+// IMAGE CAROUSEL
+let imgIndex = 1;
+function nextImage() {
+    imgIndex++;
+    document.getElementById("carouselImg").src = `https://picsum.photos/500/300?random=${imgIndex}`;
+}
+function prevImage() {
+    imgIndex--;
+    if (imgIndex < 1) imgIndex = 1;
+    document.getElementById("carouselImg").src = `https://picsum.photos/500/300?random=${imgIndex}`;
+}
+
+// JOKE API
+async function getJoke() {
+    const jokeTextElem = document.getElementById("jokeText");
+    if (!jokeTextElem) return;
+    jokeTextElem.innerText = "Loading joke...";
+    try {
+        const res = await fetch("https://v2.jokeapi.dev/joke/Any?type=single");
+        const data = await res.json();
+        jokeTextElem.innerText = data.joke || "No joke found!";
+    } catch (err) {
+        jokeTextElem.innerText = "Failed to load joke. Please try again!";
+    }
+}
+
+// Interactive Quiz
+const quizData=[{q:"HTML stands for?",a:"Hyper Text Markup Language"},{q:"CSS is used for?",a:"Styling"},{q:"JS stands for?",a:"JavaScript"}];
+let qi=0;
+function loadQuiz(){
+    const quizQElement = document.getElementById('quizQ');
+    if(quizQElement) quizQElement.innerText=quizData[qi].q;
+}
+function checkQuiz(){
+    let ans=document.getElementById('quizAns').value.trim();
+    let res=document.getElementById('quizResult');
+    if(ans.toLowerCase()==quizData[qi].a.toLowerCase()){
+        res.innerText="Correct!";
+    } else {
+        res.innerText="Wrong!";
+    }
+    qi=(qi+1)%quizData.length;
+    setTimeout(()=>{
+        res.innerText="";
+        loadQuiz();
+    },1500);
+}
+loadQuiz();
+
+// ----- TASK 4 REDIRECT FUNCTION -----
+// Only this function is added to connect Task 3 with Task 4
+// Redirects to Task4.html file located at D:\Internship\WebSite Project\Task4.html
+function redirectToTask4() {
+    try {
+        // Using relative path from current file location
+        // The file path is: D:\Internship\WebSite Project\Task4.html
+        // Since both files are in the same directory, we can use relative path
+        window.location.href = "Task4.html";
+    } catch (error) {
+        console.error("Navigation error:", error);
+        alert("Unable to navigate to Task 4. Please ensure Task4.html exists in the same directory.");
+    }
+}
+
+// Carousel (additional functions for compatibility)
+let imgIndex2 = 0;
+function moveCarousel(n) {
+    const imgs = document.querySelectorAll('.cImg');
+    if(imgs.length > 0) {
+        imgs[imgIndex2].style.display = 'none';
+        imgIndex2 = (imgIndex2 + n + imgs.length) % imgs.length;
+        imgs[imgIndex2].style.display = 'block';
+    }
+}
+
+// Name, Email, Message field real-time validation (compatibility with existing code)
+const nameField = document.getElementById("name");
+const emailField = document.getElementById("email");
+const nameErr = document.getElementById("nameError");
+const emailErr = document.getElementById("emailError");
+
+if(nameField && nameErr) {
+    nameField.addEventListener('input', () => {
+        nameErr.style.display = nameField.value.trim().length < 3 ? 'block' : 'none';
+    });
+}
+
+if(emailField && emailErr) {
+    emailField.addEventListener('input', () => {
+        const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+        emailErr.style.display = !emailField.value.match(emailPattern) ? 'block' : 'none';
+    });
+}
+
+// Fetch Real-Time Jokes - Additional function for compatibility
+async function getJokeAlternate() {
+    const jokeBox = document.getElementById('jokeBox');
+    if(!jokeBox) return;
+    jokeBox.innerText = 'Loading joke...';
+    try {
+        const res = await fetch('https://v2.jokeapi.dev/joke/Programming?type=single');
+        const data = await res.json();
+        jokeBox.innerText = data.joke;
+    } catch(err) {
+        jokeBox.innerText = 'Failed to load joke.';
+    }
+}
+
+// Ensure all elements exist before using them
+window.addEventListener("DOMContentLoaded", () => {
+    console.log("Task 3 loaded successfully!");
+    console.log("Task 3 connected to Task 4 - Click 'Go to Task 4' button to redirect");
+});
+</script>
+
+<style>
+/* 3D enhancements */
+.card{transform-style:preserve-3d;}
+.card:hover{transform:translateY(-10px) rotateX(6deg) rotateY(6deg) scale(1.02);} 
+/* Gradient background */
+body{background:linear-gradient(135deg,#0A0F24,#001129,#00224A);} 
+/* Media Queries */
+@media(max-width:768px){h1{font-size:22px;} .card{width:92%;padding:18px;} input,textarea,button{font-size:14px;}}
+@media(max-width:480px){h1{font-size:18px;} .grid{grid-template-columns:1fr;} .task{flex-direction:column;gap:8px;}}
+/* Carousel & Quiz styles */
+.carousel,.quizBox,.apiBox{margin-top:20px;padding:20px;background:rgba(255,255,255,0.08);border-radius:12px;box-shadow:0 12px 35px rgba(0,0,0,0.5);} 
+.carousel img{width:100%;border-radius:10px;} 
+.quiz-option{padding:10px;margin:8px 0;background:rgba(255,255,255,0.15);border-radius:8px;cursor:pointer;} 
+.quiz-option:hover{background:#4EA8FF;color:black;} 
+</style>
+</body>
+</html>
